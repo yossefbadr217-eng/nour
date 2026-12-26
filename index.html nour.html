@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}</style></head><body>
+<title>حاجة كده لنور</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;700&display=swap">
+<style>
+/* layout: rising sun on a horizon, one sentence, one button */
+:root{--night:#17122e;--dusk:#5a2f5c;--ivory:#fff6e6;--sun:#ffc24d;--glow:#ff8a5b;color-scheme:dark}
+html,body{height:100%}
+body{background:var(--night);color:var(--ivory);font-family:Tajawal,Tahoma,sans-serif;overflow-x:hidden}
+#dawn,#flies{position:fixed;inset:0;pointer-events:none}
+#dawn{background:linear-gradient(var(--night),var(--dusk) 55%,#b9505a);opacity:0;transition:opacity 1.4s}
+#flies i{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--sun);box-shadow:0 0 10px var(--sun);opacity:0;transition:opacity 1s;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translate(10px,-18px)}}
+main{position:relative;box-sizing:border-box;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding-block:28px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+svg{width:min(100%,300px);height:auto;overflow:visible}
+#sun{transition:transform 1.4s cubic-bezier(.3,.7,.3,1);filter:drop-shadow(0 0 20px var(--glow))}
+h1{font-family:'Aref Ruqaa',serif;font-size:3.2rem;line-height:1.4;margin:0;color:var(--sun)}
+#text{font-size:clamp(1.4rem,6vw,1.9rem);line-height:1.8;max-width:19em;min-height:5.4em;margin:0;display:flex;align-items:center;justify-content:center;white-space:pre-line;text-wrap:balance}
+#text.in{animation:in .9s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}
+button{font:700 1.1rem Tajawal,Tahoma,sans-serif;background:var(--sun);color:var(--night);border:0;border-radius:99px;padding:13px 36px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ivory);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<div id="dawn"></div><div id="flies" aria-hidden="true"></div>
+<main dir="rtl" lang="ar">
+  <svg viewBox="0 0 300 160" aria-hidden="true">
+    <defs><clipPath id="sky"><rect x="-50" y="-80" width="400" height="220"/></clipPath></defs>
+    <g clip-path="url(#sky)"><g id="sun"><circle cx="150" cy="85" r="52" fill="#ffc24d"/></g></g>
+    <path d="M10 140H290" stroke="#fff6e6" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+  </svg>
+  <h1>يا نور</h1>
+  <p id="text" aria-live="polite"></p>
+  <button id="btn" type="button"></button>
+</main>
+<script>
+const pages=[
+ ["تنبيه:\nده مش لينك فيروسات، اطمني 😂","طيب.. إيه ده؟"],
+ ["إحنا الاتنين أسوأ ناس\nفي فتح المواضيع 🙂","حصل"],
+ ["فقلت بدل «عاملة إيه؟ تمام»\nأعملك حاجة مختلفة ✨","وريني"],
+ ["إنتي تقيلة شوية..\nبس ماشي، مستحملين 😌","أنا؟؟"],
+ ["حتى لو بنتكلم كل فين وفين،\nبيفرق معايا أطمن عليكي 🤍","كمّل"],
+ ["عشان كده عندي سؤال واحد،\nوممنوع الإجابة بـ «تمام» 🚫","اسأل"],
+ ["لما توصلك دي هكون في الجيش ومن غير واتساب 🪖\nرني عليا، وقوليلي: إيه أكتر حاجة ضحكتك الفترة دي؟ 📞","من الأول 🔁"]
+];
+const $=id=>document.getElementById(id);
+for(let i=0;i<30;i++){const f=document.createElement('i');f.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${-Math.random()*6}s`;$('flies').appendChild(f)}
+let n=0;
+function show(){
+ const k=n/(pages.length-1);
+ $('text').textContent=pages[n][0];$('btn').textContent=pages[n][1];
+ $('sun').style.transform=`translateY(${(1-k)*100}px)`;
+ $('dawn').style.opacity=k;
+ [...$('flies').children].forEach((f,i)=>f.style.opacity=i<k*30?.9:0);
+ $('text').classList.remove('in');void $('text').offsetWidth;$('text').classList.add('in');
+}
+$('btn').onclick=()=>{n=(n+1)%pages.length;show()};
+show();
+</script>
+
+</body></html>
